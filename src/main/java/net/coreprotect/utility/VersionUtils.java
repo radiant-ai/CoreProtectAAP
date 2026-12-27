@@ -71,14 +71,7 @@ public class VersionUtils {
     }
 
     public static boolean isSpigot() {
-        try {
-            Class.forName("org.spigotmc.SpigotConfig");
-        }
-        catch (Exception e) {
-            return false;
-        }
-
-        return true;
+        return classExists("org.spigotmc.SpigotConfig") || isPaper();
     }
 
     public static boolean isPaper() {
